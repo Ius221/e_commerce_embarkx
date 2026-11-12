@@ -2,13 +2,11 @@ package com.ecommerce.sb_ecom.model;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SoftDelete;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
 
 @Entity(name = "categories")
-@SoftDelete(columnName = "deletedAt")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

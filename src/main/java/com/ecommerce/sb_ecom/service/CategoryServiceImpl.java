@@ -19,8 +19,8 @@ public class CategoryServiceImpl implements CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
-    public Category findById(String categoryId){
-        return  categoryRepository
+    public Category findById(String categoryId) {
+        return categoryRepository
                 .findById(categoryId)
                 .orElseThrow(() ->
                         new ResponseStatusException(HttpStatus.NOT_FOUND,
