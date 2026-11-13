@@ -20,8 +20,8 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String categoryId;
 
-    @NotBlank
-    @Size(min = 1, max = 20)
+    @NotBlank(message = "Category Name must not be blank")
+    @Size(min = 1, max = 20,message = "Category Name must between 1-20 characters long")
     private String categoryName;
 
     @CreationTimestamp
