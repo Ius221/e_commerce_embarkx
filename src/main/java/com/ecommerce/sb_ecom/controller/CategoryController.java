@@ -2,6 +2,7 @@ package com.ecommerce.sb_ecom.controller;
 
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.service.CategoryService;
+import lombok.AllArgsConstructor;
 import org.apache.catalina.loader.ResourceEntry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,14 +16,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("public")
+@AllArgsConstructor
 public class CategoryController {
 
     //    @Autowired
     private CategoryService categoriesService;
 
-    public CategoryController(CategoryService categoriesService) {
-        this.categoriesService = categoriesService;
-    }
+//    public CategoryController(CategoryService categoriesService) {
+//        this.categoriesService = categoriesService;
+//    }
 
     @GetMapping("categories")
     public ResponseEntity<List<Category>> getAllCategories() {
