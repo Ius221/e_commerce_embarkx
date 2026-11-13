@@ -2,6 +2,7 @@ package com.ecommerce.sb_ecom.controller;
 
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.service.CategoryService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.apache.catalina.loader.ResourceEntry;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,13 +35,13 @@ public class CategoryController {
     }
 
     @PostMapping("category")
-    public ResponseEntity<String> setCategory(@RequestBody Category category) {
+    public ResponseEntity<String> setCategory(@Valid @RequestBody Category category) {
         categoriesService.createCategory(category);
         return ResponseEntity.ok("Category added successfully");
     }
 
     @PutMapping("category/{categoryId}")
-    public ResponseEntity<String> updateCategory(@RequestBody Category category, @PathVariable String categoryId) {
+    public ResponseEntity<String> updateCategory(@Valid @RequestBody Category category, @PathVariable String categoryId) {
         System.out.println(categoryId + " " + category);
         try {
             categoriesService.updateCategory(category, categoryId);
