@@ -1,5 +1,6 @@
 package com.ecommerce.sb_ecom.service;
 
+import com.ecommerce.sb_ecom.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.repository.CategoryRepository;
 import org.springframework.http.HttpStatus;
@@ -23,8 +24,7 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository
                 .findById(categoryId)
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND,
-                                "Category not found with the given id"));
+                        new ResourceNotFoundException("Category","CategoryId",categoryId));
     }
 
     @Override
