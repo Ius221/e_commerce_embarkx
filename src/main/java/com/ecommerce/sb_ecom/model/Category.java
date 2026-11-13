@@ -1,6 +1,8 @@
 package com.ecommerce.sb_ecom.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +20,8 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String categoryId;
 
+    @NotBlank
+    @Size(min = 1, max = 20)
     private String categoryName;
 
     @CreationTimestamp
