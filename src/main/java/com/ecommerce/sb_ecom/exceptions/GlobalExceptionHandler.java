@@ -33,4 +33,9 @@ public class GlobalExceptionHandler {
         String message = e.getMessage();
         return new ResponseEntity<>(message, HttpStatusCode.valueOf(404));
     }
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<String> myApiException(ApiException e){
+        return new ResponseEntity<>(e.getMessage(), HttpStatusCode.valueOf(400));
+    }
 }

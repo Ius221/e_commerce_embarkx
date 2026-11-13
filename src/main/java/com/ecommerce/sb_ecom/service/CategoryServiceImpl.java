@@ -1,5 +1,6 @@
 package com.ecommerce.sb_ecom.service;
 
+import com.ecommerce.sb_ecom.exceptions.ApiException;
 import com.ecommerce.sb_ecom.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.repository.CategoryRepository;
@@ -24,7 +25,7 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository
                 .findById(categoryId)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Category","CategoryId",categoryId));
+                        new ResourceNotFoundException("Category", "CategoryId", categoryId));
     }
 
     @Override
@@ -34,6 +35,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void createCategory(Category category) {
+        Category savedCategory = this.categoryRepository.findByCategoryName(category.getCategoryName());
+        if (savedCategory != null) throw new ApiException("category already present with the given name");
         categoryRepository.save(category);
     }
 
