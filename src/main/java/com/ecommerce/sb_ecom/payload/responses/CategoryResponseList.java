@@ -1,9 +1,9 @@
-package payload.responses;
+package com.ecommerce.sb_ecom.payload.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
 
 import java.util.List;
 

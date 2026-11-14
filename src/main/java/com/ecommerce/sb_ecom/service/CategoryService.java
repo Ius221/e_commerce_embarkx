@@ -1,15 +1,14 @@
 package com.ecommerce.sb_ecom.service;
 
 import com.ecommerce.sb_ecom.model.Category;
-import payload.responses.CategoryResponseList;
-
-import java.util.List;
+import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
 
 public interface CategoryService {
 
     CategoryResponseList getAllCategories();
 
-    void createCategory(Category category);
+    CategoryDTO createCategory(CategoryDTO category);
 
     String deleteCategory(String categoryId);
 

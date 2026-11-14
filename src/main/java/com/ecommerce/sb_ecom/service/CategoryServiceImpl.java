@@ -6,8 +6,8 @@ import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.repository.CategoryRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-import payload.responses.CategoryResponseList;
-import payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
+import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
 
 import java.util.List;
 
@@ -48,10 +48,13 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void createCategory(Category category) {
-        Category savedCategory = this.categoryRepository.findByCategoryName(category.getCategoryName());
-        if (savedCategory != null) throw new ApiException("category already present with the given name");
-        categoryRepository.save(category);
+    public CategoryDTO createCategory(CategoryDTO categoryDTO) {
+        Category category = modelMapper.map(categoryDTO, Category.class);
+        Category categoryName = this.categoryRepository.findByCategoryName(category.getCategoryName());
+        if (categoryName != null) throw new ApiException("category already present with the given name");
+
+        Category savedCategory = categoryRepository.save(category);
+        return modelMapper.map(savedCategory, CategoryDTO.class);
     }
 
     @Override

@@ -1,4 +1,4 @@
-package payload.requests;
+package com.ecommerce.sb_ecom.payload.requests;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,5 +9,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CategoryDTO {
     private String categoryId;
-    private String CategoryName;
+    private String categoryName;
 }

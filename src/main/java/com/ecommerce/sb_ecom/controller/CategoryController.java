@@ -4,17 +4,12 @@ import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.apache.catalina.loader.ResourceEntry;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-import payload.responses.CategoryResponseList;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
 
 @RestController
 @RequestMapping("public")
@@ -37,8 +32,9 @@ public class CategoryController {
     }
 
     @PostMapping("category")
-    public ResponseEntity<String> setCategory(@Valid @RequestBody Category category) {
-        categoriesService.createCategory(category);
+    public ResponseEntity<String> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
+        System.out.println(categoryDto+"____________");
+        categoriesService.createCategory(categoryDto);
         return ResponseEntity.ok("Category added successfully");
     }
 
