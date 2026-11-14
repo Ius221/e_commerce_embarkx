@@ -29,6 +29,12 @@ public class CategoryController {
         return ResponseEntity.ok(categories);
     }
 
+    @GetMapping("category/{categoryId}")
+    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId){
+        Category fetchedCategory = this.categoriesService.findCategoryById(categoryId);
+        return  new ResponseEntity<>(fetchedCategory, HttpStatusCode.valueOf(200));
+    }
+
     @PostMapping("category")
     public ResponseEntity<String> setCategory(@Valid @RequestBody Category category) {
         categoriesService.createCategory(category);

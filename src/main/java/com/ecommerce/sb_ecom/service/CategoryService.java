@@ -7,7 +7,12 @@ import java.util.List;
 public interface CategoryService {
 
     List<Category> getAllCategories();
+
     void createCategory(Category category);
+
     String deleteCategory(String categoryId);
-   void updateCategory(Category category,String categoryId);
+
+    void updateCategory(Category category, String categoryId);
+
+    Category findCategoryById(String CategoryId);
 }

@@ -55,4 +55,9 @@ public class CategoryServiceImpl implements CategoryService {
         fetchedCategory.setCategoryName(category.getCategoryName());
         categoryRepository.save(fetchedCategory);
     }
+
+    @Override
+    public Category findCategoryById(String categoryId) {
+        return (this.findById(categoryId));
+    }
 }
