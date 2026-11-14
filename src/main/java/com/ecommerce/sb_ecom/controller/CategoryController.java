@@ -20,12 +20,7 @@ import java.util.List;
 @AllArgsConstructor
 public class CategoryController {
 
-    //    @Autowired
     private CategoryService categoriesService;
-
-//    public CategoryController(CategoryService categoriesService) {
-//        this.categoriesService = categoriesService;
-//    }
 
     @GetMapping("categories")
     public ResponseEntity<List<Category>> getAllCategories() {
@@ -42,25 +37,13 @@ public class CategoryController {
 
     @PutMapping("category/{categoryId}")
     public ResponseEntity<String> updateCategory(@Valid @RequestBody Category category, @PathVariable String categoryId) {
-        System.out.println(categoryId + " " + category);
-        try {
-            categoriesService.updateCategory(category, categoryId);
-            return ResponseEntity.ok("Category updated successfully");
-
-        } catch (ResponseStatusException e) {
-            return ResponseEntity.status(e.getStatusCode()).body(e.getMessage());
-        }
+        categoriesService.updateCategory(category, categoryId);
+        return ResponseEntity.ok("Category updated successfully");
     }
 
     @DeleteMapping("category/{categoryId}")
     public ResponseEntity<String> deleteCategory(@PathVariable String categoryId) {
-
-        try {
-            String categoryStatus = categoriesService.deleteCategory(categoryId);
-            return new ResponseEntity<>(categoryStatus, HttpStatus.OK);
-        } catch (ResponseStatusException e) {
-            return new ResponseEntity<>(e.getReason(), e.getStatusCode());
-        }
-
+        String categoryStatus = categoriesService.deleteCategory(categoryId);
+        return new ResponseEntity<>(categoryStatus, HttpStatus.OK);
     }
 }
