@@ -12,7 +12,7 @@ public interface CategoryService {
 
     String deleteCategory(String categoryId);
 
-    void updateCategory(Category category, String categoryId);
+    void updateCategory(CategoryDTO categoryDto, String categoryId);
 
     Category findCategoryById(String CategoryId);
 }

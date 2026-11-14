@@ -26,21 +26,20 @@ public class CategoryController {
     }
 
     @GetMapping("category/{categoryId}")
-    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId){
+    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId) {
         Category fetchedCategory = this.categoriesService.findCategoryById(categoryId);
-        return  new ResponseEntity<>(fetchedCategory, HttpStatusCode.valueOf(200));
+        return new ResponseEntity<>(fetchedCategory, HttpStatusCode.valueOf(200));
     }
 
     @PostMapping("category")
     public ResponseEntity<String> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
-        System.out.println(categoryDto+"____________");
         categoriesService.createCategory(categoryDto);
         return ResponseEntity.ok("Category added successfully");
     }
 
     @PutMapping("category/{categoryId}")
-    public ResponseEntity<String> updateCategory(@Valid @RequestBody Category category, @PathVariable String categoryId) {
-        categoriesService.updateCategory(category, categoryId);
+    public ResponseEntity<String> updateCategory(@Valid @RequestBody CategoryDTO categoryDto, @PathVariable String categoryId) {
+        categoriesService.updateCategory(categoryDto, categoryId);
         return ResponseEntity.ok("Category updated successfully");
     }
 
