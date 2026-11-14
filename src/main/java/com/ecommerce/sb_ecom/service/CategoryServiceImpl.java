@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
 import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
@@ -37,8 +38,13 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryResponseList getAllCategories(Integer pageNumber, Integer pageSize) {
-        Pageable pageDetails = PageRequest.of(pageNumber, pageSize);
+    public CategoryResponseList getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+        Sort sortByAndOrder = sortOrder
+                .equalsIgnoreCase("asc")
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageDetails = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
         Page<Category> categoryPage = this.categoryRepository.findAll(pageDetails);
 
         List<Category> allCategories = categoryPage.getContent();
@@ -53,6 +59,12 @@ public class CategoryServiceImpl implements CategoryService {
 
         CategoryResponseList list = new CategoryResponseList();
         list.setContent(categoryResponseSingles);
+        list.setPageNumber(categoryPage.getNumber());
+        list.setPageSize(categoryPage.getSize());
+        list.setTotalElements(categoryPage.getTotalElements());
+        list.setSortBy(categoryPage.getSort());
+        list.setTotalPages(categoryPage.getTotalPages());
+        list.setLastPage(categoryPage.isLast());
         return list;
     }
 
