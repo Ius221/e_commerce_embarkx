@@ -6,7 +6,7 @@ import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
 
 public interface CategoryService {
 
-    CategoryResponseList getAllCategories();
+    CategoryResponseList getAllCategories(Integer pageNumber, Integer pageSize);
 
     CategoryDTO createCategory(CategoryDTO category);
 

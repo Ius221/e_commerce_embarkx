@@ -19,9 +19,12 @@ public class CategoryController {
     private CategoryService categoriesService;
 
     @GetMapping("categories")
-    public ResponseEntity<CategoryResponseList> getAllCategories() {
+    public ResponseEntity<CategoryResponseList> getAllCategories(
+            @RequestParam(name = "pageNumber") Integer pageNumber,
+            @RequestParam(name = "pageSize") Integer pageSize
+    ) {
 
-        CategoryResponseList categories = categoriesService.getAllCategories();
+        CategoryResponseList categories = categoriesService.getAllCategories(pageNumber, pageSize);
         return ResponseEntity.ok(categories);
     }
 

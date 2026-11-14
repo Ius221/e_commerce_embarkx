@@ -5,6 +5,9 @@ import com.ecommerce.sb_ecom.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.repository.CategoryRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
 import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
@@ -29,14 +32,16 @@ public class CategoryServiceImpl implements CategoryService {
                         new ResourceNotFoundException("Category", "CategoryId", categoryId));
     }
 
-    private Category findByName(String categoryName){
-        return  this.categoryRepository.findByCategoryName(categoryName);
+    private Category findByName(String categoryName) {
+        return this.categoryRepository.findByCategoryName(categoryName);
     }
 
     @Override
-    public CategoryResponseList getAllCategories() {
+    public CategoryResponseList getAllCategories(Integer pageNumber, Integer pageSize) {
+        Pageable pageDetails = PageRequest.of(pageNumber, pageSize);
+        Page<Category> categoryPage = this.categoryRepository.findAll(pageDetails);
 
-        List<Category> allCategories = categoryRepository.findAll();
+        List<Category> allCategories = categoryPage.getContent();
 
         List<CategoryDTO> categoryResponseSingles =
                 allCategories
