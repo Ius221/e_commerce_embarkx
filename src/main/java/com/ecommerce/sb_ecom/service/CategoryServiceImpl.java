@@ -4,21 +4,22 @@ import com.ecommerce.sb_ecom.exceptions.ApiException;
 import com.ecommerce.sb_ecom.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.repository.CategoryRepository;
-import org.springframework.http.HttpStatus;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import payload.responses.CategoryResponseList;
+import payload.requests.CategoryDTO;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
 
     private CategoryRepository categoryRepository;
+    private ModelMapper modelMapper;
 
-    public CategoryServiceImpl(CategoryRepository categoryRepository) {
+    public CategoryServiceImpl(CategoryRepository categoryRepository, ModelMapper modelMapper) {
         this.categoryRepository = categoryRepository;
+        this.modelMapper = modelMapper;
     }
 
     public Category findById(String categoryId) {
@@ -29,8 +30,21 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public List<Category> getAllCategories() {
-        return categoryRepository.findAll();
+    public CategoryResponseList getAllCategories() {
+
+        List<Category> allCategories = categoryRepository.findAll();
+
+        List<CategoryDTO> categoryResponseSingles =
+                allCategories
+                        .stream()
+                        .map(category ->
+                                modelMapper
+                                        .map(category, CategoryDTO.class))
+                        .toList();
+
+        CategoryResponseList list = new CategoryResponseList();
+        list.setContent(categoryResponseSingles);
+        return list;
     }
 
     @Override

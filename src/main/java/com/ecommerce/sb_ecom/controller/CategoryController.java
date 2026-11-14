@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import payload.responses.CategoryResponseList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,9 +24,9 @@ public class CategoryController {
     private CategoryService categoriesService;
 
     @GetMapping("categories")
-    public ResponseEntity<List<Category>> getAllCategories() {
+    public ResponseEntity<CategoryResponseList> getAllCategories() {
 
-        List<Category> categories = categoriesService.getAllCategories();
+        CategoryResponseList categories = categoriesService.getAllCategories();
         return ResponseEntity.ok(categories);
     }
 
