@@ -1,5 +1,7 @@
 package com.ecommerce.sb_ecom.exceptions;
 
+import com.ecommerce.sb_ecom.payload.responses.ApiExceptionResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -7,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,7 +23,6 @@ public class GlobalExceptionHandler {
         response.put("Success", "false");
         response.put("Status Code", "422");
         e.getBindingResult().getAllErrors().forEach(err -> {
-            System.out.println(err.getClass().getName() + "==========");
             String fieldName = ((FieldError) err).getField();
             String message = err.getDefaultMessage();
             response.put(fieldName, message);
@@ -29,13 +31,27 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<String> myResourceNotFoundException(ResourceNotFoundException e) {
-        String message = e.getMessage();
-        return new ResponseEntity<>(message, HttpStatusCode.valueOf(404));
+    public ResponseEntity<ApiExceptionResponse> myResourceNotFoundException(
+            ResourceNotFoundException e, HttpServletRequest request) {
+        ApiExceptionResponse apiExceptionResponse = new ApiExceptionResponse();
+        apiExceptionResponse.setStatus(false);
+        apiExceptionResponse.setTimestamp(new Date());
+        apiExceptionResponse.setMessage(e.getMessage());
+        apiExceptionResponse.setStatusCode(404);
+        apiExceptionResponse.setMethod(request.getMethod());
+        apiExceptionResponse.setPath(request.getRequestURI());
+        return new ResponseEntity<>(apiExceptionResponse, HttpStatusCode.valueOf(404));
     }
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<String> myApiException(ApiException e){
-        return new ResponseEntity<>(e.getMessage(), HttpStatusCode.valueOf(400));
+    public ResponseEntity<ApiExceptionResponse> myApiException(ApiException e, HttpServletRequest request) {
+        ApiExceptionResponse apiExceptionResponse = new ApiExceptionResponse();
+        apiExceptionResponse.setStatus(false);
+        apiExceptionResponse.setTimestamp(new Date());
+        apiExceptionResponse.setMessage(e.getMessage());
+        apiExceptionResponse.setStatusCode(400);
+        apiExceptionResponse.setMethod(request.getMethod());
+        apiExceptionResponse.setPath(request.getRequestURI());
+        return new ResponseEntity<>(apiExceptionResponse, HttpStatusCode.valueOf(400));
     }
 }

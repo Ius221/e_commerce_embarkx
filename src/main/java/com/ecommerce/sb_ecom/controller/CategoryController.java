@@ -50,7 +50,7 @@ public class CategoryController {
 
     @DeleteMapping("category/{categoryId}")
     public ResponseEntity<String> deleteCategory(@PathVariable String categoryId) {
-        String categoryStatus = categoriesService.deleteCategory(categoryId);
-        return new ResponseEntity<>(categoryStatus, HttpStatus.OK);
+        categoriesService.deleteCategory(categoryId);
+        return new ResponseEntity<>("Category deleted successfully", HttpStatus.OK);
     }
 }

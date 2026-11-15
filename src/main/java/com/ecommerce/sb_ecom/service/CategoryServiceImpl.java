@@ -69,21 +69,19 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryDTO createCategory(CategoryDTO categoryDTO) {
+    public void createCategory(CategoryDTO categoryDTO) {
         Category category = modelMapper.map(categoryDTO, Category.class);
         Category categoryName = this.findByName(category.getCategoryName());
         if (categoryName != null) throw new ApiException("category already present with the given name");
 
-        Category savedCategory = categoryRepository.save(category);
-        return modelMapper.map(savedCategory, CategoryDTO.class);
+        categoryRepository.save(category);
     }
 
     @Override
-    public String deleteCategory(String categoryId) {
+    public void deleteCategory(String categoryId) {
         Category category = findById(categoryId);
 
         categoryRepository.delete(category);
-        return "Category removed successfully";
     }
 
     @Override

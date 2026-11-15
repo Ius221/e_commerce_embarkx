@@ -13,6 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 public class CategoryResponseList {
     private List<CategoryDTO> content;
+
     private Integer pageNumber;
     private Integer pageSize;
     private Long totalElements;
