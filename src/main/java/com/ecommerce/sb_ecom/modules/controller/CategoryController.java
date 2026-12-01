@@ -1,6 +1,8 @@
 package com.ecommerce.sb_ecom.modules.controller;
 
+import com.ecommerce.sb_ecom.common.annotation.ApiMessage;
 import com.ecommerce.sb_ecom.common.config.AppConstants;
+import com.ecommerce.sb_ecom.common.response.ApiResponse;
 import com.ecommerce.sb_ecom.modules.model.Category;
 import com.ecommerce.sb_ecom.modules.service.CategoryService;
 import jakarta.validation.Valid;
@@ -11,6 +13,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
 import com.ecommerce.sb_ecom.modules.payload.responses.CategoryResponseList;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("public")
@@ -31,15 +35,25 @@ public class CategoryController {
     }
 
     @GetMapping("category/{categoryId}")
-    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId) {
+    public ResponseEntity<ApiResponse<Category>> findSingleCategory(@PathVariable String categoryId) {
         Category fetchedCategory = this.categoriesService.findCategoryById(categoryId);
-        return new ResponseEntity<>(fetchedCategory, HttpStatusCode.valueOf(200));
+        ApiResponse<Category> categoryApiResponse = new ApiResponse<>(
+                UUID.randomUUID().toString(),
+                HttpStatus.OK.value(),
+                "GET",
+                "category fetched successfully",
+                fetchedCategory
+        );
+
+        return new ResponseEntity<>(categoryApiResponse, HttpStatusCode.valueOf(200));
     }
 
     @PostMapping("category")
-    public ResponseEntity<String> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
+    @ApiMessage("Category created successfully")
+    public ResponseEntity<ApiResponse<String>> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
         categoriesService.createCategory(categoryDto);
-        return ResponseEntity.ok("Category added successfully");
+
+        return ResponseEntity.status(HttpStatus.OK).body(null);
     }
 
     @PutMapping("category/{categoryId}")
