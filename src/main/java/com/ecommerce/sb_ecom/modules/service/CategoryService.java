@@ -1,8 +1,8 @@
-package com.ecommerce.sb_ecom.service;
+package com.ecommerce.sb_ecom.modules.service;
 
-import com.ecommerce.sb_ecom.model.Category;
-import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
-import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
+import com.ecommerce.sb_ecom.modules.model.Category;
+import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.modules.payload.responses.CategoryResponseList;
 
 public interface CategoryService {
 

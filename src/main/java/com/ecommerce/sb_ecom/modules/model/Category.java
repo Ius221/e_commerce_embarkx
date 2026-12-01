@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.model;
+package com.ecommerce.sb_ecom.modules.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

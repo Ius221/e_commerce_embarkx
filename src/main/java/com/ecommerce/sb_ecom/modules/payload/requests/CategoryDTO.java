@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.payload.requests;
+package com.ecommerce.sb_ecom.modules.payload.requests;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

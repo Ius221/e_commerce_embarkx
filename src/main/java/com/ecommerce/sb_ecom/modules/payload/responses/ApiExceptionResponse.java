@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.payload.responses;
+package com.ecommerce.sb_ecom.modules.payload.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

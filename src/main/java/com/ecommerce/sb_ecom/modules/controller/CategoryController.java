@@ -1,16 +1,16 @@
-package com.ecommerce.sb_ecom.controller;
+package com.ecommerce.sb_ecom.modules.controller;
 
 import com.ecommerce.sb_ecom.common.config.AppConstants;
-import com.ecommerce.sb_ecom.model.Category;
-import com.ecommerce.sb_ecom.service.CategoryService;
+import com.ecommerce.sb_ecom.modules.model.Category;
+import com.ecommerce.sb_ecom.modules.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.ecommerce.sb_ecom.payload.requests.CategoryDTO;
-import com.ecommerce.sb_ecom.payload.responses.CategoryResponseList;
+import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.modules.payload.responses.CategoryResponseList;
 
 @RestController
 @RequestMapping("public")

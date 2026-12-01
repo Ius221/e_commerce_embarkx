@@ -1,6 +1,6 @@
 package com.ecommerce.sb_ecom.common.exceptions;
 
-import com.ecommerce.sb_ecom.payload.responses.ApiExceptionResponse;
+import com.ecommerce.sb_ecom.modules.payload.responses.ApiExceptionResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
