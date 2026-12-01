@@ -34,7 +34,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     private Category findByName(String categoryName) {
-        return this.categoryRepository.findByCategoryName(categoryName);
+        return this.categoryRepository.findByName(categoryName);
     }
 
     @Override
@@ -71,7 +71,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void createCategory(CategoryDTO categoryDTO) {
         Category category = modelMapper.map(categoryDTO, Category.class);
-        Category categoryName = this.findByName(category.getCategoryName());
+        Category categoryName = this.findByName(category.getName());
         if (categoryName != null) throw new ApiException("category already present with the given name");
 
         categoryRepository.save(category);
@@ -89,10 +89,10 @@ public class CategoryServiceImpl implements CategoryService {
         Category category = modelMapper.map(categoryDto, Category.class);
         Category fetchedCategory = findById(categoryId);
 
-        Category categoryName = this.findByName(category.getCategoryName());
+        Category categoryName = this.findByName(category.getName());
         if (categoryName != null) throw new ApiException("category already present with the given name");
 
-        fetchedCategory.setCategoryName(category.getCategoryName());
+        fetchedCategory.setName(category.getName());
         categoryRepository.save(fetchedCategory);
     }
 

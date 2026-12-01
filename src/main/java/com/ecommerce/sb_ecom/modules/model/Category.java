@@ -15,14 +15,15 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity(name = "categories")
+@Table(name = "categories")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String categoryId;
+    private String id;
 
     @NotBlank(message = "Category Name must not be blank")
     @Size(min = 1, max = 20,message = "Category Name must between 1-20 characters long")
-    private String categoryName;
+    private String name;
 
     @CreationTimestamp
     private Date createdAt;
