@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.exceptions;
+package com.ecommerce.sb_ecom.common.exceptions;
 
 import com.ecommerce.sb_ecom.payload.responses.ApiExceptionResponse;
 import jakarta.servlet.http.HttpServletRequest;

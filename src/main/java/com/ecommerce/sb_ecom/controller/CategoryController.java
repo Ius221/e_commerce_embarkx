@@ -1,6 +1,6 @@
 package com.ecommerce.sb_ecom.controller;
 
-import com.ecommerce.sb_ecom.config.AppConstants;
+import com.ecommerce.sb_ecom.common.config.AppConstants;
 import com.ecommerce.sb_ecom.model.Category;
 import com.ecommerce.sb_ecom.service.CategoryService;
 import jakarta.validation.Valid;

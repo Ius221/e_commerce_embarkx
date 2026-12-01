@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.exceptions;
+package com.ecommerce.sb_ecom.common.exceptions;
 
 
 public class ResourceNotFoundException extends RuntimeException{
