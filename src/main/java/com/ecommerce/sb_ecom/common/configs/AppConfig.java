@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.common.config;
+package com.ecommerce.sb_ecom.common.configs;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;

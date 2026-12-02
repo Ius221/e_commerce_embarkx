@@ -1,10 +1,9 @@
 package com.ecommerce.sb_ecom.common.exceptions;
 
-import com.ecommerce.sb_ecom.common.response.ApiResponse;
+import com.ecommerce.sb_ecom.common.responses.ApiErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.HttpStatusCode;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -17,37 +16,38 @@ import java.util.UUID;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> myMethodArgumentNotValidException(MethodArgumentNotValidException e) {
-        Map<String, String> response = new HashMap<>();
-        System.out.println(e);
-        response.put("Success", "false");
-        response.put("Status Code", "422");
-        e.getBindingResult().getAllErrors().forEach(err -> {
-            String fieldName = ((FieldError) err).getField();
-            String message = err.getDefaultMessage();
-            response.put(fieldName, message);
-        });
-        return new ResponseEntity<>(response, HttpStatusCode.valueOf(422));
+    public ResponseEntity<ApiErrorResponse<Map<String, String>>> handleValidation(
+            MethodArgumentNotValidException e, HttpServletRequest request) {
+
+        Map<String, String> errors = new HashMap<>();
+        e.getBindingResult().getFieldErrors()
+                .forEach(fe -> errors.putIfAbsent(fe.getField(), fe.getDefaultMessage()));
+
+        return build(HttpStatus.UNPROCESSABLE_CONTENT, "Validation failed", errors, request);
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ApiResponse> myResourceNotFoundException(
+    public ResponseEntity<ApiErrorResponse<String>> handleNotFound(
             ResourceNotFoundException e, HttpServletRequest request) {
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setRequestId(UUID.randomUUID().toString());
-        apiResponse.setMessage(e.getMessage());
-        apiResponse.setStatusCode(404);
-        apiResponse.setMethod(request.getMethod());
-        return new ResponseEntity<>(apiResponse, HttpStatusCode.valueOf(404));
+        return build(HttpStatus.NOT_FOUND, "Resource not found", e.getMessage(), request);
     }
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<ApiResponse> myApiException(ApiException e, HttpServletRequest request) {
-        ApiResponse apiResponse = new ApiResponse();
-        apiResponse.setRequestId(UUID.randomUUID().toString());
-        apiResponse.setMessage(e.getMessage());
-        apiResponse.setStatusCode(400);
-        apiResponse.setMethod(request.getMethod());
-        return new ResponseEntity<>(apiResponse, HttpStatusCode.valueOf(400));
+    public ResponseEntity<ApiErrorResponse<String>> handleApi(
+            ApiException e, HttpServletRequest request) {
+        return build(HttpStatus.BAD_REQUEST, "Request failed", e.getMessage(), request);
+    }
+
+    private <E> ResponseEntity<ApiErrorResponse<E>> build(
+            HttpStatus status, String message, E error, HttpServletRequest request) {
+
+        ApiErrorResponse<E> body = new ApiErrorResponse<>();
+        body.setRequestId(UUID.randomUUID().toString());
+        body.setMethod(request.getMethod());
+        body.setMessage(message);
+        body.setStatusCode(status.value());
+        body.setError(error);
+
+        return ResponseEntity.status(status).body(body);
     }
 }

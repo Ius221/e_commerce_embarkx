@@ -1,25 +1,24 @@
-package com.ecommerce.sb_ecom.modules.service;
+package com.ecommerce.sb_ecom.modules.category;
 
 import com.ecommerce.sb_ecom.common.exceptions.ApiException;
 import com.ecommerce.sb_ecom.common.exceptions.ResourceNotFoundException;
-import com.ecommerce.sb_ecom.modules.model.Category;
-import com.ecommerce.sb_ecom.modules.repository.CategoryRepository;
+import com.ecommerce.sb_ecom.common.responses.ListResponse;
+import com.ecommerce.sb_ecom.modules.category.dto.CategoryRequest;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import com.ecommerce.sb_ecom.modules.payload.responses.CategoryResponseList;
-import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
+import com.ecommerce.sb_ecom.modules.category.dto.CategoryResponse;
 
 import java.util.List;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
 
-    private CategoryRepository categoryRepository;
-    private ModelMapper modelMapper;
+    private final CategoryRepository categoryRepository;
+    private final ModelMapper modelMapper;
 
     public CategoryServiceImpl(CategoryRepository categoryRepository, ModelMapper modelMapper) {
         this.categoryRepository = categoryRepository;
@@ -30,7 +29,7 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository
                 .findById(categoryId)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Category", "CategoryId", categoryId));
+                        new ResourceNotFoundException("Category", "CategoryId"));
     }
 
     private Category findByName(String categoryName) {
@@ -38,7 +37,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryResponseList getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+    public ListResponse<CategoryResponse> getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
         Sort sortByAndOrder = sortOrder
                 .equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
@@ -49,15 +48,15 @@ public class CategoryServiceImpl implements CategoryService {
 
         List<Category> allCategories = categoryPage.getContent();
 
-        List<CategoryDTO> categoryResponseSingles =
+        List<CategoryResponse> categoryResponseSingles =
                 allCategories
                         .stream()
                         .map(category ->
                                 modelMapper
-                                        .map(category, CategoryDTO.class))
+                                        .map(category, CategoryResponse.class))
                         .toList();
 
-        CategoryResponseList list = new CategoryResponseList();
+        ListResponse<CategoryResponse> list = new ListResponse<>();
         list.setContent(categoryResponseSingles);
         list.setPageNumber(categoryPage.getNumber());
         list.setPageSize(categoryPage.getSize());
@@ -69,8 +68,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void createCategory(CategoryDTO categoryDTO) {
-        Category category = modelMapper.map(categoryDTO, Category.class);
+    public void createCategory(CategoryRequest categoryRequest) {
+        Category category = modelMapper.map(categoryRequest, Category.class);
         Category categoryName = this.findByName(category.getName());
         if (categoryName != null) throw new ApiException("category already present with the given name");
 
@@ -85,8 +84,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void updateCategory(CategoryDTO categoryDto, String categoryId) {
-        Category category = modelMapper.map(categoryDto, Category.class);
+    public void updateCategory(CategoryRequest categoryRequest, String categoryId) {
+        Category category = modelMapper.map(categoryRequest, Category.class);
         Category fetchedCategory = findById(categoryId);
 
         Category categoryName = this.findByName(category.getName());

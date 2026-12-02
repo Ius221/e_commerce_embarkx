@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.common.response;
+package com.ecommerce.sb_ecom.common.responses;
 
 import com.ecommerce.sb_ecom.common.annotation.ApiMessage;
 import jakarta.servlet.http.HttpServletResponse;
@@ -41,7 +41,7 @@ public class GlobalResponseHandler
     ) {
 
         // Avoid wrapping an already wrapped response
-        if (body instanceof ApiResponse<?>) {
+        if (body instanceof ApiResponse<?> || body instanceof ApiErrorResponse<?>) {
             return body;
         }
 

@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.common.response;
+package com.ecommerce.sb_ecom.common.responses;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.AllArgsConstructor;
@@ -12,7 +12,6 @@ import java.util.Date;
 @Data
 @JsonPropertyOrder({
         "requestId",
-        "method",
         "message",
         "statusCode",
         "timestamp",
@@ -23,13 +22,11 @@ public class ApiResponse<T> {
     private String message;
     private Date timestamp = new Date();
     private Integer statusCode;
-    private String method;
     private T payload;
 
     public ApiResponse(String requestId, Integer statusCode, String method, String message, T payload) {
         this.requestId = requestId;
         this.statusCode = statusCode;
-        this.method = method;
         this.payload = payload;
         this.message = message;
     }

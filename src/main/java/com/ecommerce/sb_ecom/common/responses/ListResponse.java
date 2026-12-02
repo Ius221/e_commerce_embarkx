@@ -1,19 +1,18 @@
-package com.ecommerce.sb_ecom.modules.payload.responses;
+package com.ecommerce.sb_ecom.common.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
 import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CategoryResponseList {
-    private List<CategoryDTO> content;
-
+public class ListResponse<T>{
+    private List<T> content;
     private Integer pageNumber;
     private Integer pageSize;
     private Long totalElements;

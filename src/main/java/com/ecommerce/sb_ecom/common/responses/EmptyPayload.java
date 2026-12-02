@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.common.response;
+package com.ecommerce.sb_ecom.common.responses;
 
 import lombok.NoArgsConstructor;
 

@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.common.config;
+package com.ecommerce.sb_ecom.common.configs;
 
 public class AppConstants {
     public static final String PAGE_NUMBER = "0";

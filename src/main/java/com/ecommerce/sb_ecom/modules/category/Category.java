@@ -1,4 +1,4 @@
-package com.ecommerce.sb_ecom.modules.model;
+package com.ecommerce.sb_ecom.modules.category;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -14,14 +14,14 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name = "categories")
+@Entity
 @Table(name = "categories")
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @NotBlank(message = "Category Name must not be blank")
+    @NotBlank
     @Size(min = 1, max = 20,message = "Category Name must between 1-20 characters long")
     private String name;
 
