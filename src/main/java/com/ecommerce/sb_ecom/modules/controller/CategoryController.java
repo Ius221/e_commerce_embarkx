@@ -2,13 +2,12 @@ package com.ecommerce.sb_ecom.modules.controller;
 
 import com.ecommerce.sb_ecom.common.annotation.ApiMessage;
 import com.ecommerce.sb_ecom.common.config.AppConstants;
-import com.ecommerce.sb_ecom.common.response.ApiResponse;
+import com.ecommerce.sb_ecom.common.response.EmptyPayload;
 import com.ecommerce.sb_ecom.modules.model.Category;
 import com.ecommerce.sb_ecom.modules.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.ecommerce.sb_ecom.modules.payload.requests.CategoryDTO;
@@ -24,6 +23,7 @@ public class CategoryController {
     private CategoryService categoriesService;
 
     @GetMapping("categories")
+    @ApiMessage("All Category fetched successfully")
     public ResponseEntity<CategoryResponseList> getAllCategories(
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
             @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
@@ -35,36 +35,32 @@ public class CategoryController {
     }
 
     @GetMapping("category/{categoryId}")
-    public ResponseEntity<ApiResponse<Category>> findSingleCategory(@PathVariable String categoryId) {
+    @ApiMessage("Category fetched successfully")
+    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId) {
         Category fetchedCategory = this.categoriesService.findCategoryById(categoryId);
-        ApiResponse<Category> categoryApiResponse = new ApiResponse<>(
-                UUID.randomUUID().toString(),
-                HttpStatus.OK.value(),
-                "GET",
-                "category fetched successfully",
-                fetchedCategory
-        );
 
-        return new ResponseEntity<>(categoryApiResponse, HttpStatusCode.valueOf(200));
+        return new ResponseEntity<>(fetchedCategory, HttpStatus.OK);
     }
 
     @PostMapping("category")
     @ApiMessage("Category created successfully")
-    public ResponseEntity<ApiResponse<String>> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
+    public ResponseEntity<EmptyPayload> setCategory(@Valid @RequestBody CategoryDTO categoryDto) {
         categoriesService.createCategory(categoryDto);
 
-        return ResponseEntity.status(HttpStatus.OK).body(null);
+        return ResponseEntity.status(HttpStatus.OK).body(EmptyPayload.INSTANCE);
     }
 
     @PutMapping("category/{categoryId}")
-    public ResponseEntity<String> updateCategory(@Valid @RequestBody CategoryDTO categoryDto, @PathVariable String categoryId) {
+    @ApiMessage("Category updated successfully")
+    public ResponseEntity<EmptyPayload> updateCategory(@Valid @RequestBody CategoryDTO categoryDto, @PathVariable String categoryId) {
         categoriesService.updateCategory(categoryDto, categoryId);
-        return ResponseEntity.ok("Category updated successfully");
+        return ResponseEntity.status(HttpStatus.OK).body(EmptyPayload.INSTANCE);
     }
 
     @DeleteMapping("category/{categoryId}")
-    public ResponseEntity<String> deleteCategory(@PathVariable String categoryId) {
+    @ApiMessage("Category deleted successfully")
+    public ResponseEntity<EmptyPayload> deleteCategory(@PathVariable String categoryId) {
         categoriesService.deleteCategory(categoryId);
-        return new ResponseEntity<>("Category deleted successfully", HttpStatus.OK);
+        return new ResponseEntity<>(EmptyPayload.INSTANCE, HttpStatus.OK);
     }
 }
