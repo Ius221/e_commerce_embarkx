@@ -23,12 +23,13 @@ public class CategoryController {
     @GetMapping("categories")
     @ApiMessage("All Category fetched successfully")
     public ResponseEntity<ListResponse<CategoryResponse>> findAllCategories(
+            @RequestParam(name = "search", required = false) String search,
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
             @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
             @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_BY) String sortBy,
             @RequestParam(name = "sortOrder", defaultValue = AppConstants.SORT_ORDER) String sortOrder
     ) {
-        ListResponse<CategoryResponse> categories = categoriesService.getAllCategories(pageNumber, pageSize, sortBy, sortOrder);
+        ListResponse<CategoryResponse> categories = categoriesService.getAllCategories(search, pageNumber, pageSize, sortBy, sortOrder);
         return ResponseEntity.ok(categories);
     }
 

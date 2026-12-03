@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import com.ecommerce.sb_ecom.modules.category.dto.CategoryResponse;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
@@ -21,6 +22,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final ModelMapper modelMapper;
+
+    private static final Set<String> SORTABLE = Set.of("name", "createdAt", "updatedAt");
 
     public Category findById(String categoryId) {
         return categoryRepository
@@ -34,14 +37,22 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public ListResponse<CategoryResponse> getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+    public ListResponse<CategoryResponse> getAllCategories(String search, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+
+        if (!SORTABLE.contains(sortBy))
+            throw new ApiException("Invalid sortBy field: " + sortBy);
+
+
         Sort sortByAndOrder = sortOrder
                 .equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
 
         Pageable pageDetails = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
-        Page<Category> categoryPage = this.categoryRepository.findAll(pageDetails);
+        Page<Category> categoryPage = (search == null || search.isBlank())
+                ? this.categoryRepository.findAll(pageDetails)
+                : categoryRepository.findByNameContainingIgnoreCase(search.trim(), pageDetails);
+
 
         List<Category> allCategories = categoryPage.getContent();
 
