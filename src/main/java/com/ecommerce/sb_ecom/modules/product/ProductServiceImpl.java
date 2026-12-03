@@ -1,5 +1,6 @@
 package com.ecommerce.sb_ecom.modules.product;
 
+import com.ecommerce.sb_ecom.common.exceptions.ApiException;
 import com.ecommerce.sb_ecom.common.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.category.Category;
@@ -17,10 +18,13 @@ import org.springframework.stereotype.Service;
 
 import java.awt.*;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
 public class ProductServiceImpl implements ProductService {
+
+    private static final Set<String> SORTABLE = Set.of("category.name", "name", "description", "quantity", "discount", "price", "createdAt", "updatedAt");
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
@@ -49,7 +53,10 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ListResponse<ProductResponse> findAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+    public ListResponse<ProductResponse> findAllProducts(String search, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+
+        if (!SORTABLE.contains(sortBy))
+            throw new ApiException("Invalid sortBy field: " + sortBy);
 
         Sort sortByAndOrder = sortOrder
                 .equalsIgnoreCase("asc")
@@ -58,7 +65,9 @@ public class ProductServiceImpl implements ProductService {
 
         Pageable pageable = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
 
-        Page<Product> productPage = productRepository.findAll(pageable);
+        Page<Product> productPage = (search == null || search.isBlank())
+                ? productRepository.findAll(pageable)
+                : productRepository.search(search.trim(), pageable);
 
         List<ProductResponse> productResponseListResponse =
                 productPage.stream()

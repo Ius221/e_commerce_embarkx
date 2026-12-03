@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 public interface ProductService {
     void createProduct(String categoryId, ProductRequest productRequest);
+
     ProductResponse findProductById(String productId);
-    ListResponse<ProductResponse> findAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
+
+    ListResponse<ProductResponse> findAllProducts(String search, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 }

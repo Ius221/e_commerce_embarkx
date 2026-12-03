@@ -53,7 +53,6 @@ public class CategoryServiceImpl implements CategoryService {
                 ? this.categoryRepository.findAll(pageDetails)
                 : categoryRepository.findByNameContainingIgnoreCase(search.trim(), pageDetails);
 
-
         List<Category> allCategories = categoryPage.getContent();
 
         List<CategoryResponse> categoryResponseSingles =

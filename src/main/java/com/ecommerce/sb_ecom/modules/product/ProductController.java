@@ -36,12 +36,13 @@ public class ProductController {
     @GetMapping("public/products")
     @ApiMessage("All Product List")
     public ResponseEntity<ListResponse<ProductResponse>> findAllProducts(
+            @RequestParam(name = "search", required = false) String search,
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
             @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
             @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_BY) String sortBy,
             @RequestParam(name = "sortOrder", defaultValue = AppConstants.SORT_ORDER) String sortOrder
     ) {
-        ListResponse<ProductResponse> productResponseListResponse = productService.findAllProducts(pageNumber,pageSize,sortBy,sortOrder);
+        ListResponse<ProductResponse> productResponseListResponse = productService.findAllProducts(search, pageNumber, pageSize, sortBy, sortOrder);
         return ResponseEntity.status(200).body(productResponseListResponse);
     }
 }
