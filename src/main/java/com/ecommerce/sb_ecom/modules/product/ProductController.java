@@ -2,6 +2,7 @@ package com.ecommerce.sb_ecom.modules.product;
 
 import com.ecommerce.sb_ecom.common.annotation.ApiMessage;
 import com.ecommerce.sb_ecom.common.responses.EmptyPayload;
+import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.product.dto.ProductRequest;
 import com.ecommerce.sb_ecom.modules.product.dto.ProductResponse;
 import jakarta.validation.Valid;
@@ -29,5 +30,12 @@ public class ProductController {
     public ResponseEntity<ProductResponse> showSingleProduct(@PathVariable String productId){
         ProductResponse productResponse = productService.findProductById(productId);
         return ResponseEntity.status(200).body(productResponse);
+    }
+
+    @GetMapping("public/products")
+    @ApiMessage("All Product List")
+    public ResponseEntity<ListResponse<ProductResponse>> allProductsList(){
+        ListResponse<ProductResponse> productResponseListResponse = productService.findAllProducts();
+        return ResponseEntity.status(200).body(productResponseListResponse);
     }
 }
