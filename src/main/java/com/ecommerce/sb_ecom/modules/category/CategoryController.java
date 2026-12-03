@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import com.ecommerce.sb_ecom.modules.category.dto.CategoryResponse;
 
 @RestController
-@RequestMapping("public")
+@RequestMapping("api/public")
 @AllArgsConstructor
 public class CategoryController {
 

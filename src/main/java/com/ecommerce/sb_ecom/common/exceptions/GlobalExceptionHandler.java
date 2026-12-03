@@ -4,6 +4,7 @@ import com.ecommerce.sb_ecom.common.responses.ApiErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -36,6 +37,21 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse<String>> handleApi(
             ApiException e, HttpServletRequest request) {
         return build(HttpStatus.BAD_REQUEST, "Request failed", e.getMessage(), request);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiErrorResponse<String>> handleUnreadable(
+            HttpMessageNotReadableException e, HttpServletRequest request) {
+        return build(HttpStatus.BAD_REQUEST, "Malformed request",
+                "Request body is missing or invalid", request);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiErrorResponse<String>> handleAny(
+            Exception e, HttpServletRequest request) {
+
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error",
+                "Something went wrong", request);
     }
 
     private <E> ResponseEntity<ApiErrorResponse<E>> build(

@@ -1,7 +1,18 @@
-create table products (
-    id serial primary key,
-    name varchar(255) not null,
-    price decimal(10, 2) not null,
-    created_at timestamp default current_timestamp,
-    updated_at timestamp default current_timestamp
+CREATE TABLE products
+(
+    id          VARCHAR(36) PRIMARY KEY,
+    name        VARCHAR(150)  NOT NULL,
+    description VARCHAR(1000) NOT NULL,
+    quantity    INT           NOT NULL,
+    discount INT,
+    price DOUBLE NOT NULL,
+    category_id VARCHAR(36),
+    created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_products_category
+        FOREIGN KEY (category_id)
+            REFERENCES categories (id),
+    CONSTRAINT chk_product_price
+        CHECK (price >= 5.0)
 );
