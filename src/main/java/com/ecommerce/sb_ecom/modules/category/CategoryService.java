@@ -14,5 +14,5 @@ public interface CategoryService {
 
     void updateCategory(CategoryRequest categoryRequest, String categoryId);
 
-    Category findCategoryById(String CategoryId);
+    CategoryResponse findCategoryById(String CategoryId);
 }

@@ -7,6 +7,7 @@ import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.category.dto.CategoryRequest;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,17 +34,15 @@ public class CategoryController {
 
     @GetMapping("category/{categoryId}")
     @ApiMessage("Category fetched successfully")
-    public ResponseEntity<Category> findSingleCategory(@PathVariable String categoryId) {
-        Category fetchedCategory = this.categoriesService.findCategoryById(categoryId);
-
-        return new ResponseEntity<>(fetchedCategory, HttpStatus.OK);
+    public ResponseEntity<CategoryResponse> findSingleCategory(@PathVariable String categoryId) {
+        CategoryResponse categoryResponse = this.categoriesService.findCategoryById(categoryId);
+        return new ResponseEntity<>(categoryResponse, HttpStatus.OK);
     }
 
     @PostMapping("category")
     @ApiMessage("Category created successfully")
     public ResponseEntity<EmptyPayload> setCategory(@Valid @RequestBody CategoryRequest categoryRequest) {
         categoriesService.createCategory(categoryRequest);
-
         return ResponseEntity.status(HttpStatus.OK).body(EmptyPayload.INSTANCE);
     }
 

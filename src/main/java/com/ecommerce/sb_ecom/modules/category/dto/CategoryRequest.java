@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 public class CategoryRequest {
     @NotEmpty(message = "Category Name must not be blank")
     @NotBlank(message = "Category Name must not be blank")
-    @Max(20)
-    @Min(3)
-    String categoryName;
+    @Size(min = 3, max = 20, message = "Category name must between 3-20")
+    String name;
 }

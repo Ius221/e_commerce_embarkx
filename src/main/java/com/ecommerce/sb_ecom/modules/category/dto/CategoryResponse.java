@@ -4,10 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @NoArgsConstructor
 @Data
 @AllArgsConstructor
 public class CategoryResponse {
-    private String categoryId;
-    private String categoryName;
+    private String id;
+    private String name;
+    private LocalDateTime createdAt;
 }

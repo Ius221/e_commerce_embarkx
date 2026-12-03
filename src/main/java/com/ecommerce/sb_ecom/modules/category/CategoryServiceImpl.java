@@ -4,6 +4,7 @@ import com.ecommerce.sb_ecom.common.exceptions.ApiException;
 import com.ecommerce.sb_ecom.common.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.category.dto.CategoryRequest;
+import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -15,15 +16,11 @@ import com.ecommerce.sb_ecom.modules.category.dto.CategoryResponse;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final ModelMapper modelMapper;
-
-    public CategoryServiceImpl(CategoryRepository categoryRepository, ModelMapper modelMapper) {
-        this.categoryRepository = categoryRepository;
-        this.modelMapper = modelMapper;
-    }
 
     public Category findById(String categoryId) {
         return categoryRepository
@@ -79,7 +76,6 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void deleteCategory(String categoryId) {
         Category category = findById(categoryId);
-
         categoryRepository.delete(category);
     }
 
@@ -96,7 +92,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public Category findCategoryById(String categoryId) {
-        return (this.findById(categoryId));
+    public CategoryResponse findCategoryById(String categoryId) {
+        Category category = this.findById(categoryId);
+        return modelMapper.map(category, CategoryResponse.class);
     }
 }
