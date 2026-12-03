@@ -9,11 +9,14 @@ import com.ecommerce.sb_ecom.modules.product.dto.ProductRequest;
 import com.ecommerce.sb_ecom.modules.product.dto.ProductResponse;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.awt.*;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -46,10 +49,19 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ListResponse<ProductResponse> findAllProducts() {
-        List<Product> productList = productRepository.findAll();
+    public ListResponse<ProductResponse> findAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+
+        Sort sortByAndOrder = sortOrder
+                .equalsIgnoreCase("asc")
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
+
+        Page<Product> productPage = productRepository.findAll(pageable);
+
         List<ProductResponse> productResponseListResponse =
-                productList.stream()
+                productPage.stream()
                         .map(product -> {
                             ProductResponse productResponse = modelMapper.map(product, ProductResponse.class);
                             CategoryResponse categoryResponse = modelMapper.map(product.getCategory(), CategoryResponse.class);
@@ -60,6 +72,12 @@ public class ProductServiceImpl implements ProductService {
                         .toList();
         ListResponse<ProductResponse> response = new ListResponse<>();
         response.setContent(productResponseListResponse);
+        response.setPageNumber(productPage.getNumber());
+        response.setPageSize(productPage.getSize());
+        response.setTotalElements(productPage.getTotalElements());
+        response.setSortBy(productPage.getSort());
+        response.setTotalPages(productPage.getTotalPages());
+        response.setLastPage(productPage.isLast());
         return response;
     }
 }

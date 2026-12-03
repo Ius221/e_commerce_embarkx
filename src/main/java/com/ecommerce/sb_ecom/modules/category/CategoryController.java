@@ -22,7 +22,7 @@ public class CategoryController {
 
     @GetMapping("categories")
     @ApiMessage("All Category fetched successfully")
-    public ResponseEntity<ListResponse<CategoryResponse>> getAllCategories(
+    public ResponseEntity<ListResponse<CategoryResponse>> findAllCategories(
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
             @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
             @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_BY) String sortBy,

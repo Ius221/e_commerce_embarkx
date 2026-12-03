@@ -1,6 +1,7 @@
 package com.ecommerce.sb_ecom.modules.product;
 
 import com.ecommerce.sb_ecom.common.annotation.ApiMessage;
+import com.ecommerce.sb_ecom.common.configs.AppConstants;
 import com.ecommerce.sb_ecom.common.responses.EmptyPayload;
 import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.product.dto.ProductRequest;
@@ -27,15 +28,20 @@ public class ProductController {
 
     @GetMapping("public/product/{productId}")
     @ApiMessage("Product fetched successfully")
-    public ResponseEntity<ProductResponse> showSingleProduct(@PathVariable String productId){
+    public ResponseEntity<ProductResponse> findSingleProduct(@PathVariable String productId) {
         ProductResponse productResponse = productService.findProductById(productId);
         return ResponseEntity.status(200).body(productResponse);
     }
 
     @GetMapping("public/products")
     @ApiMessage("All Product List")
-    public ResponseEntity<ListResponse<ProductResponse>> allProductsList(){
-        ListResponse<ProductResponse> productResponseListResponse = productService.findAllProducts();
+    public ResponseEntity<ListResponse<ProductResponse>> findAllProducts(
+            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER) Integer pageNumber,
+            @RequestParam(name = "pageSize", defaultValue = AppConstants.PAGE_SIZE) Integer pageSize,
+            @RequestParam(name = "sortBy", defaultValue = AppConstants.SORT_BY) String sortBy,
+            @RequestParam(name = "sortOrder", defaultValue = AppConstants.SORT_ORDER) String sortOrder
+    ) {
+        ListResponse<ProductResponse> productResponseListResponse = productService.findAllProducts(pageNumber,pageSize,sortBy,sortOrder);
         return ResponseEntity.status(200).body(productResponseListResponse);
     }
 }
