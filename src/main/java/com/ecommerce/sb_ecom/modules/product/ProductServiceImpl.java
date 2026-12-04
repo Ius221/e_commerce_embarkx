@@ -16,12 +16,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.awt.*;
+import jakarta.transaction.Transactional;
+
 import java.util.List;
 import java.util.Set;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class ProductServiceImpl implements ProductService {
 
     private static final Set<String> SORTABLE = Set.of("category.name", "name", "description", "quantity", "discount", "price", "createdAt", "updatedAt");
@@ -31,15 +33,13 @@ public class ProductServiceImpl implements ProductService {
     private final ModelMapper modelMapper;
 
     @Override
-    public void createProduct(String categoryId, ProductRequest productRequest) {
-        System.out.println(productRequest);
+    public void createProduct(ProductRequest productRequest) {
+        Category category = categoryRepository.findById(productRequest.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId"));
         Product product = modelMapper.map(productRequest, Product.class);
-        Category category = categoryRepository.findById(categoryId).orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId"));
-
         product.setCategory(category);
+
         productRepository.save(product);
-
-
     }
 
     @Override
@@ -89,4 +89,25 @@ public class ProductServiceImpl implements ProductService {
         response.setLastPage(productPage.isLast());
         return response;
     }
+
+    @Override
+    public void updateProduct(String productId, ProductRequest productRequest) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "productId"));
+
+        if (productRequest.getName() != null) product.setName(productRequest.getName());
+        if (productRequest.getDescription() != null) product.setDescription(productRequest.getDescription());
+        if (productRequest.getQuantity() != null) product.setQuantity(productRequest.getQuantity());
+        if (productRequest.getDiscount() != null) product.setDiscount(productRequest.getDiscount());
+        if (productRequest.getPrice() != null) product.setPrice(productRequest.getPrice());
+
+        if (productRequest.getCategoryId() != null) {
+            Category category = categoryRepository.findById(productRequest.getCategoryId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId"));
+            product.setCategory(category);
+        }
+
+        productRepository.save(product);
+    }
+
 }

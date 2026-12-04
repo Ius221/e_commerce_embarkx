@@ -49,9 +49,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse<String>> handleAny(
             Exception e, HttpServletRequest request) {
+        System.out.println(e.getMessage());
 
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error",
-                "Something went wrong", request);
+                e.getMessage(), request);
     }
 
     private <E> ResponseEntity<ApiErrorResponse<E>> build(

@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.*;
 
+@ToString
 @Getter
 @Setter
 @NoArgsConstructor
@@ -32,6 +33,7 @@ public class Product extends BaseEntity {
     //=======================
     // Relationship Declared
     //=======================
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id")
     @JsonIgnore
