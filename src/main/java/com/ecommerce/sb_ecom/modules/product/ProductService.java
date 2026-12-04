@@ -13,4 +13,6 @@ public interface ProductService {
     ListResponse<ProductResponse> findAllProducts(String search, Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 
     void updateProduct(String productId, ProductRequest productRequest);
+
+    void deleteProduct(String productId);
 }

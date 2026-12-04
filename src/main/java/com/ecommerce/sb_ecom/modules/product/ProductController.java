@@ -60,4 +60,13 @@ public class ProductController {
         productService.updateProduct(productId, productRequest);
         return ResponseEntity.status(200).body(null);
     }
+
+    @DeleteMapping("admin/product/{productId}")
+    @ApiMessage("Product deleted successfully")
+    public ResponseEntity<EmptyPayload> deleteSingleProduct(
+            @PathVariable("productId") String productId
+    ){
+        productService.deleteProduct(productId);
+        return ResponseEntity.status(200).body(null);
+    }
 }
