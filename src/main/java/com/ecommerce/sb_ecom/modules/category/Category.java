@@ -24,6 +24,6 @@ public class Category extends BaseEntity {
     //=======================
     // Relationship Declared
     //=======================
-    @OneToMany(mappedBy = "category")
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
     private List<Product> product;
 }

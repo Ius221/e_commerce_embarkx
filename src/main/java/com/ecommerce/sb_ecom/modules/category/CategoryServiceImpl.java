@@ -4,6 +4,7 @@ import com.ecommerce.sb_ecom.common.exceptions.ApiException;
 import com.ecommerce.sb_ecom.common.exceptions.ResourceNotFoundException;
 import com.ecommerce.sb_ecom.common.responses.ListResponse;
 import com.ecommerce.sb_ecom.modules.category.dto.CategoryRequest;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
@@ -18,6 +19,7 @@ import java.util.Set;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
