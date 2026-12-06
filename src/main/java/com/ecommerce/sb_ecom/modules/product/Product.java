@@ -2,6 +2,7 @@ package com.ecommerce.sb_ecom.modules.product;
 
 import com.ecommerce.sb_ecom.common.entity.BaseEntity;
 import com.ecommerce.sb_ecom.modules.category.Category;
+import com.ecommerce.sb_ecom.modules.user.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
@@ -38,4 +39,9 @@ public class Product extends BaseEntity {
     @JoinColumn(name = "category_id")
     @JsonIgnore
     private Category category;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name="user_id")
+    @JsonIgnore
+    private User user;
 }

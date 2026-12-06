@@ -2,6 +2,7 @@ package com.ecommerce.sb_ecom.modules.user;
 
 import com.ecommerce.sb_ecom.common.entity.BaseEntity;
 import com.ecommerce.sb_ecom.modules.address.Address;
+import com.ecommerce.sb_ecom.modules.product.Product;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.Email;
@@ -36,5 +37,8 @@ public class User extends BaseEntity {
     //=======================
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Address> address;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Product> products;
 
 }
